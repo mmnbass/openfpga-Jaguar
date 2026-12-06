@@ -1,5 +1,7 @@
 # Atari Jaguar for Analogue Pocket
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support%20this%20project-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/mmnbass)
+
 An openFPGA core that runs **Atari Jaguar cartridge games** on the Analogue
 Pocket, ported from [Jaguar_MiSTer](https://github.com/MiSTer-devel/Jaguar_MiSTer).
 
@@ -136,6 +138,10 @@ More compatibility reports are very welcome!
   and one gamepad on the Dock; setups with more controllers are untested.
 * **Headerless `.rom` dumps** (8 KB shorter than the cartridge, missing its
   header) are not supported yet. Use the `.j64` version of the game.
+
+## Support
+
+This core is free and open source, and always will be. If you enjoy it and would like to support its development, you can do so on [Ko-fi](https://ko-fi.com/mmnbass). Donations are entirely optional; bug reports and hardware test results are just as welcome.
 
 ## Credits
 
