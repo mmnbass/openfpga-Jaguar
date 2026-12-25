@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // JAGCD-PERSIST-INT: host side of the Memory Track slot (window WIN, 131,072 bytes) for mt_sram_e.
 // Research RTL only. CD bitstream only.
 //

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // JAGCD-CDEE: host access to the CD EEPROM image for the dedicated Jaguar CD bitstream.
 //
 // Replaces C1D's use of the cartridge save window 0x3 (data slot "Save", .sav). The CD EEPROM image has its

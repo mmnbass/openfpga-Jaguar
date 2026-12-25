@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // JAGCD-CDEE: CD EEPROM backing store for the dedicated Jaguar CD bitstream.
 //
 // One 1024x16 M10K, the same RAM the cartridge core uses for its 93C46 save:

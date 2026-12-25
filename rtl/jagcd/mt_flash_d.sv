@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // JAGCD-INFRA-RTL component (d): Memory Track flash behaviour, isolated research primitives.
 // Used by the v0.3.0 Jaguar CD bitstream.
 //

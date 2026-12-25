@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // JAGCD-PERSIST-INT S3/S4: console cartridge-bus side of the Memory Track (CD bitstream only).
 // the three cartridge-bus changes are approved for the CD bitstream; the cartridge
 // bitstream and its save paths are unchanged (this module is instantiated only by research/jagcd/c1d).
