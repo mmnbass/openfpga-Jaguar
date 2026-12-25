@@ -147,9 +147,12 @@ More compatibility reports are very welcome!
 
 ## Known limitations
 
+* **Picture position.** In many games, cartridge and CD, the picture sits
+  slightly left of centre (around 10–15 pixels on the Pocket screen in the
+  games measured). A correction has been tested on hardware in a cartridge
+  build and is planned for a later release, together with the CD version.
 * **Jaguar CD:** starting a CD game or changing disc needs Quit (see
-  Installation); some games show slightly off-centre (shifted a few pixels
-  left); the Memory Track manager screen could not be opened at start-up (saving
+  Installation); the Memory Track manager screen could not be opened at start-up (saving
   and loading inside games works); tested on one Pocket; the CD hardware does not
   meet every FPGA timing check. Details in
   [docs/jaguar-cd.md](docs/jaguar-cd.md#5-known-limitations).

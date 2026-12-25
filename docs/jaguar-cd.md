@@ -96,8 +96,9 @@ Three kinds of save exist, and they never mix:
 These are the limits as of v0.3.0. Please report anything else you find.
 
 * **Picture position.** Many CD games show slightly off-centre, usually a few pixels to the left (World Tour Racing
-  and BrainDead 13 most visibly). The likely cause is known (the picture is positioned from each game's own display window, which
-  CD games set differently from the cartridge games it was tuned on); it is tracked for a later release.
+  and BrainDead 13 most visibly); cartridge games are affected too. The likely cause is known (the picture is
+  positioned from each game's own display window rather than from the video sync). A correction has been tested on
+  hardware in a cartridge build and is planned for a later release, together with the CD version.
 * **Memory Track manager screen.** A real Jaguar CD can open a Memory Track manager at start-up. Holding Select at
   start-up did not open it in testing, and it is not known yet whether it can be reached. Saving and loading from
   inside games works.
