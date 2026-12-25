@@ -6,7 +6,7 @@
         "name": "Game",
         "id": 4,
         "required": true,
-        "parameters": "0x108",
+        "parameters": "0x89",
         "extensions": [
           "j64",
           "jcd"

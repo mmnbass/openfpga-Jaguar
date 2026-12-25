@@ -14,9 +14,11 @@
 //            published by the cartridge bitstream, so the Pocket writes no CD file.
 // data.json positions are fixed by the CD bitstream: CD EEPROM = position 3 (data table entry 7), Memory Track =
 // position 4 (entry 9, id 6); the disc is the browsed slot id 4 (read with target command 0x0180); cartridge Save =
-// position 2 (entry 5). Cold boot only. Assemble with Analogue's bass and chip32.vm.arch (open-fpga), or any
+// position 2 (entry 5). In-core Load Game: cartridge -> cartridge and CD -> cartridge reload normally (r13 = mode
+// of the running session, kept across reloads, zero at launch); cartridge -> CD and CD -> CD are refused (Quit). Assemble with Analogue's bass and chip32.vm.arch (open-fpga), or any
 // assembler for that table; the packaged loader.bin is this file assembled.
 
+// Messages: one short line. The Pocket shows "Chip32: " + the first line only, and clips past about 21-28 characters.
 architecture chip32.vm
 output "loader.bin", create
 
@@ -33,6 +35,13 @@ constant mtrom_slot = 7             // memory track.j64 (user-supplied, optional
 
 constant core_cart = 0
 constant core_cd = 1
+
+// R13 = mode loaded by an earlier run in this launch (Chip32 zeroes R1-R15 when the core is launched and keeps them
+// across in-core reloads): 0 = none (fresh launch), 1 = cartridge, 2 = CD. Set only after a successful load.
+constant mode_cart = 1
+constant mode_cd = 2
+constant save_addr = 0x30000000     // cartridge EEPROM window (cartridge bitstream, Save slot address)
+constant save_erase = 0xFF000200    // XFILL: 0x200 32-bit words (the 2,048-byte window) of 0xFF = erased EEPROM
 
 constant host_init = 0x4002
 
@@ -58,6 +67,9 @@ jp z,cd_mode
 cart_mode:
 ld r0,#core_cart
 core r0
+ld r1,#save_addr                    // erase the EEPROM window: a game without a .sav must not inherit the
+ld r2,#save_erase                   // previous game's EEPROM on an in-core reload (no FPGA reset then)
+xfill r1,r2
 ld r1,#game_slot
 ld r14,#msg_cart
 loadf r1
@@ -68,9 +80,15 @@ loadf r1
 jp nz,print_error_and_exit
 ld r1,#save_slot
 loadf r1                            // a missing save is not an error
+ld r13,#mode_cart
 jp start
 
 cd_mode:
+cmp r13,#mode_cart                  // in-core reload from a cartridge: refused (see cd_from_cart)
+jp z,cd_from_cart
+ld r14,#msg_quit_disc
+cmp r13,#mode_cd                    // in-core reload from a CD: refused. The CD bitstream's disc-read issuer and
+jp z,print_error_and_exit           // bridge command FSM have no reset; a read abandoned by the reload blocks the next disc.
 ld r1,#cdbios_slot
 ld r14,#msg_cdbios
 queryslot r1
@@ -107,11 +125,21 @@ ld r1,#cdbios_slot
 ld r14,#msg_cdbios
 loadf r1
 jp nz,print_error_and_exit
+ld r13,#mode_cd
 
 start:
 ld r0,#host_init
 host r0,r0
 exit 0
+
+cd_from_cart:                       // Pocket OS 2.7 does not answer the CD bitstream's ready-to-run command (0x0140)
+ld r0,#core_cd                      // after a soft-reboot bitstream change, so its disc reads never start. Swap to
+core r0                             // the CD bitstream anyway: it publishes no cartridge save size, so the Pocket
+                                    // cannot write the cartridge EEPROM under the disc's name at Quit.
+ld r1,#cdee_slot                    // The CD bitstream always publishes the CD EEPROM size (128): load the file so
+loadf r1                            // the write-back at Quit returns it unchanged (else it would be blanked).
+ld r14,#msg_quit_cd                 // (missing file: the write-back creates an erased one, as a first CD launch does)
+jp print_error_and_exit
 
 error_handler:
 ld r14,#msg_error
@@ -127,12 +155,18 @@ db "jcd",0
 msg_error:
 db "Loader error",0
 msg_cart:
-db "Could not load the game",0
+db "Cannot load game",0
 msg_bios:
-db "Missing jagboot.rom",0
+db "No jagboot.rom",0
 msg_cdbios:
-db "CD: missing jagcd_bios.j64",0
+db "No jagcd_bios.j64",0
 msg_nocart:
-db "CD: missing jagcd_nocart.bin",0
+db "No jagcd_nocart.bin",0
 msg_mtrom:
-db "CD: Memory Track ROM must be 131,072 bytes",0
+db "Bad Memory Track ROM",0
+msg_quit_cd:
+db "Quit to switch",0
+msg_quit_cart:
+db "Quit to switch",0
+msg_quit_disc:
+db "Quit to switch",0

@@ -1,6 +1,7 @@
 Atari Jaguar (cartridge) and Jaguar CD for Analogue Pocket.
 The core picks the cartridge or CD hardware from the file: .j64 or .jcd.
-To change game, Quit the core and choose another from the list.
+Load Game in the core menu changes cartridges, or goes from a CD game back
+to a cartridge. To start a CD game or change disc, Quit the core first.
 
 Not included, supply your own:
   Assets/jaguar/common/jagboot.rom       Jaguar boot ROM (always)

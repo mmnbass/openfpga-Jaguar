@@ -18,10 +18,11 @@ Atari's original chip netlists, rather than emulated in software.
 
 * Cartridge games: tested titles boot and run (see Known limitations for
   audio).
-* **Jaguar CD games** (v0.3.0): retail discs pass the CD BIOS's own disc
-  check and play, with CD audio and full-motion video. Memory Track saves,
-  shared by all CD games, and the CD unit's EEPROM persist between sessions.
-  One core: the cartridge or CD hardware is chosen from the file type.
+* **Jaguar CD games** (v0.3.0): retail discs pass the real CD BIOS's own disc
+  authentication and play, streamed from the SD card, with CD audio and
+  full-motion video. Memory Track saves, shared by all CD games, and the CD
+  unit's EEPROM persist between sessions. One core: the cartridge or CD
+  hardware is chosen from the file type.
 * Saves: games that save to the cartridge EEPROM (Rayman's save slots, for
   example) persist between sessions.
 * Full controller support, including the 12-key number pad (see Controls).
@@ -53,10 +54,12 @@ before. The cartridge hardware is v0.2.0's, unchanged.
 The Jaguar logo screen pauses for several seconds while the BIOS checks the
 cartridge. That is normal.
 
-**To change game, Quit the core and choose another game from the list.**
-Since v0.3.0 the core menu no longer has an in-core "Load Game" option: the
-core switches between its cartridge and CD hardware only on a fresh start, and
-a fresh start is also the path on which saves were tested.
+**Changing games.** "Load Game" in the core menu changes cartridge games, as
+before, and also takes you from a CD game back to a cartridge game. **To start
+a CD game from a cartridge game, or to change disc, Quit the core first** and
+choose the disc from the list; Load Game shows "Quit to switch" in those cases.
+Saves are written before every switch, and no game's save is touched by
+another.
 
 ## Controls
 
@@ -144,7 +147,8 @@ More compatibility reports are very welcome!
 
 ## Known limitations
 
-* **Jaguar CD:** some games show slightly off-centre (shifted a few pixels
+* **Jaguar CD:** starting a CD game or changing disc needs Quit (see
+  Installation); some games show slightly off-centre (shifted a few pixels
   left); the Memory Track manager screen could not be opened at start-up (saving
   and loading inside games works); tested on one Pocket; the CD hardware does not
   meet every FPGA timing check. Details in

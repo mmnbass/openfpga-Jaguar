@@ -56,9 +56,19 @@ No such converter is included, and a `.cdi` that has lost data the disc's signat
 ## 3. Playing
 
 Choose the `.jcd` in the Pocket's core menu. The Jaguar CD start-up animation plays, the BIOS checks the disc, and the
-game starts. Controls are the same as for cartridge games (see the main README). One disc per launch: to play
-another disc or a cartridge game, quit the core and choose it from the list (there is no in-core "Load Game"
-option).
+game starts. Controls are the same as for cartridge games (see the main README).
+
+**Switching games with "Load Game"** (in the core menu):
+
+| From | To | What happens |
+|---|---|---|
+| cartridge game | cartridge game | the new game loads |
+| CD game | cartridge game | the new game loads |
+| cartridge game | CD game | "Quit to switch": Quit the core, then choose the disc |
+| CD game | another disc | "Quit to switch": Quit the core, then choose the disc |
+
+Saves are written before every switch, including a refused one, and each goes to its own file. Starting a disc from
+a running game needs a fresh start of the CD hardware, which the Pocket does when you quit and choose the disc.
 
 ## 4. Saves
 
@@ -91,6 +101,10 @@ These are the limits as of v0.3.0. Please report anything else you find.
 * **Memory Track manager screen.** A real Jaguar CD can open a Memory Track manager at start-up. Holding Select at
   start-up did not open it in testing, and it is not known yet whether it can be reached. Saving and loading from
   inside games works.
+* **Load Game** cannot start a CD game from a cartridge game or change disc; Quit first (section 3). A later
+  release may lift this.
+* **Myst** once stayed on a black screen when several buttons were pressed together to skip the Cyan logo at
+  start-up; restarting and skipping with one button worked. Not yet investigated.
 * **Myst** returned to its library when a save was loaded, rather than to the saved position. This may be how Myst
   behaves; it has not been confirmed either way.
 * **Memory Track behaviour** follows the documented flash-memory commands the Memory Track uses, and has been tested
