@@ -2,8 +2,14 @@
 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support%20this%20project-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/mmnbass)
 
-An openFPGA core that runs **Atari Jaguar cartridge games** on the Analogue
-Pocket, ported from [Jaguar_MiSTer](https://github.com/MiSTer-devel/Jaguar_MiSTer).
+An openFPGA core that runs **Atari Jaguar cartridge games and Jaguar CD games**
+on the Analogue Pocket, ported from [Jaguar_MiSTer](https://github.com/MiSTer-devel/Jaguar_MiSTer).
+
+**New in v0.3.0: Jaguar CD.** Choose a `.jcd` disc image and the core switches
+to the Jaguar CD hardware by itself; choose a `.j64` and it is the cartridge
+console you already know. Memory Track saves are supported with your own
+Memory Track ROM. See **[docs/jaguar-cd.md](docs/jaguar-cd.md)** for the files
+you need and how to make a `.jcd`.
 
 The Jaguar's custom chips, Tom and Jerry, are recreated in FPGA logic from
 Atari's original chip netlists, rather than emulated in software.
@@ -12,6 +18,10 @@ Atari's original chip netlists, rather than emulated in software.
 
 * Cartridge games: tested titles boot and run (see Known limitations for
   audio).
+* **Jaguar CD games** (v0.3.0): retail discs pass the CD BIOS's own disc
+  check and play, with CD audio and full-motion video. Memory Track saves,
+  shared by all CD games, and the CD unit's EEPROM persist between sessions.
+  One core: the cartridge or CD hardware is chosen from the file type.
 * Saves: games that save to the cartridge EEPROM (Rayman's save slots, for
   example) persist between sessions.
 * Full controller support, including the 12-key number pad (see Controls).
@@ -32,6 +42,13 @@ Atari's original chip netlists, rather than emulated in software.
 3. Put your cartridge images in `Assets/jaguar/common/` or a subfolder.
    Use **`.j64`** images (full cartridge dumps including the 8 KB header).
 4. On the Pocket: openFPGA → Atari Jaguar → choose a game.
+5. For Jaguar CD, also add the CD BIOS and your `.jcd` disc images, and
+   optionally your Memory Track ROM: see [docs/jaguar-cd.md](docs/jaguar-cd.md).
+
+**Upgrading from v0.2.0 or earlier:** copy the new release over the old one.
+Nothing moves: cartridge images, `jagboot.rom`, cartridge saves
+(`Saves/jaguar/common/`) and Core Settings stay where they are and work as
+before. The cartridge hardware is v0.2.0's, unchanged.
 
 The Jaguar logo screen pauses for several seconds while the BIOS checks the
 cartridge. That is normal.
@@ -122,15 +139,19 @@ More compatibility reports are very welcome!
 
 ## Known limitations
 
-* **Cartridge only.** No Jaguar CD (it does not fit alongside the console in
-  the Pocket's FPGA).
+* **Jaguar CD:** some games show slightly off-centre (shifted a few pixels
+  left); the Memory Track manager screen could not be opened at start-up (saving
+  and loading inside games works); tested on one Pocket; the CD hardware does not
+  meet every FPGA timing check. Details in
+  [docs/jaguar-cd.md](docs/jaguar-cd.md#5-known-limitations).
 * **No save states, Memories or sleep.** Not yet supported.
 * **Memory bandwidth.** The Jaguar reads memory 64 bits at a time; the Pocket
   has a single 16-bit SDRAM, the setup MiSTer documents as the hardest case.
   A self-tuning cache follows each game's busiest memory and removes the
   slowdowns seen in testing, but a scene that hammers an unusually large
   amount of memory could still slow briefly.
-* The boot ROM must be supplied by the user.
+* The boot ROM, CD BIOS, disc images and Memory Track ROM must be supplied by
+  the user.
 * **Audio:** v0.2.0 fixes the Atari Karts music and addresses games starting
   without sound after the Pocket has been off. Both were tested mainly with
   Atari Karts; please report any game that still starts silent.
@@ -171,6 +192,18 @@ Design notes are in [docs/](docs/).
 Builds run on GitHub Actions (`.github/workflows/m2-fit.yml`, Quartus 21.1);
 the fitter seed and extra Verilog macros are workflow inputs.
 Simulation runs locally with Verilator (`sim/run-all.sh`, `sim/run-boot-tb.sh`).
+
+### Building release v0.3.0
+
+v0.3.0 has two bitstreams. The cartridge bitstream (`bitstream.rbf_r`) is
+v0.2.0's, byte for byte (build below). The Jaguar CD bitstream (`cd.rbf_r`)
+is revision `jaguar_cd`, fitter **seed 1**, with its defines in
+`projects/jaguar_cd.qsf`:
+
+    gh workflow run m2-fit.yml -f revision=jaguar_cd -f seed=1
+
+Package both with `tools/package.sh jaguar_pocket.rbf jaguar_cd.rbf 0.3.0`.
+See [docs/jaguar-cd.md](docs/jaguar-cd.md#7-for-developers).
 
 ### Building release v0.2.0
 

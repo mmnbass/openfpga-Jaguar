@@ -3,12 +3,13 @@
     "magic": "APF_VER_1",
     "data_slots": [
       {
-        "name": "Cartridge",
-        "id": 1,
+        "name": "Game",
+        "id": 4,
         "required": true,
         "parameters": "0x109",
         "extensions": [
-          "j64"
+          "j64",
+          "jcd"
         ],
         "address": "0x10000000"
       },
@@ -32,6 +33,53 @@
         ],
         "address": "0x30000000",
         "size_maximum": "0x800"
+      },
+      {
+        "name": "CD EEPROM",
+        "id": 5,
+        "required": false,
+        "parameters": "0x02",
+        "nonvolatile": true,
+        "filename": "JaguarCD.eeprom",
+        "address": "0x60000000",
+        "size_maximum": "0x80"
+      },
+      {
+        "name": "Memory Track",
+        "id": 6,
+        "required": false,
+        "parameters": "0x22",
+        "nonvolatile": true,
+        "filename": "MemoryTrack.flash",
+        "address": "0x70000000",
+        "size_maximum": "0x20000"
+      },
+      {
+        "name": "Jaguar CD BIOS",
+        "id": 3,
+        "required": false,
+        "parameters": "0x00",
+        "filename": "jagcd_bios.j64",
+        "address": "0x20800000",
+        "size_maximum": "0x40000"
+      },
+      {
+        "name": "Memory Track ROM",
+        "id": 7,
+        "required": false,
+        "parameters": "0x02",
+        "filename": "memory track.j64",
+        "address": "0x10000000",
+        "size_exact": "0x20000"
+      },
+      {
+        "name": "No cartridge",
+        "id": 8,
+        "required": false,
+        "parameters": "0x00",
+        "filename": "jagcd_nocart.bin",
+        "address": "0x10000000",
+        "size_exact": "0x80000"
       }
     ]
   }

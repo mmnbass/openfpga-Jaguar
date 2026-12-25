@@ -2,13 +2,15 @@
   "core": {
     "magic": "APF_VER_1",
     "metadata": {
-      "platform_ids": ["jaguar"],
+      "platform_ids": [
+        "jaguar"
+      ],
       "shortname": "Jaguar",
-      "description": "Atari Jaguar. Ported from Jaguar_MiSTer (Torlus / ElectronAsh / Kitrinx / GreyRogue).",
+      "description": "Atari Jaguar and Jaguar CD. Ported from Jaguar_MiSTer (Torlus / ElectronAsh / Kitrinx / GreyRogue).",
       "author": "mmnbass",
       "url": "https://github.com/mmnbass/openfpga-Jaguar",
-      "version": "0.2.0",
-      "date_release": "2026-11-10"
+      "version": "0.3.0",
+      "date_release": "2026-12-24"
     },
     "framework": {
       "target_product": "Analogue Pocket",
@@ -21,13 +23,19 @@
       "hardware": {
         "link_port": false,
         "cartridge_adapter": -1
-      }
+      },
+      "chip32_vm": "loader.bin"
     },
     "cores": [
       {
-        "name": "default",
+        "name": "cartridge",
         "id": 0,
         "filename": "bitstream.rbf_r"
+      },
+      {
+        "name": "cd",
+        "id": 1,
+        "filename": "cd.rbf_r"
       }
     ]
   }

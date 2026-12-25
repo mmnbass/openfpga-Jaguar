@@ -1,13 +1,19 @@
-Atari Jaguar (cartridge games) for Analogue Pocket.
+Atari Jaguar (cartridge) and Jaguar CD for Analogue Pocket.
+The core picks the cartridge or CD hardware from the file: .j64 or .jcd.
 
-Requires the Jaguar boot ROM, not included:
-  Assets/jaguar/common/jagboot.rom
+Not included, supply your own:
+  Assets/jaguar/common/jagboot.rom       Jaguar boot ROM (always)
+  Assets/jaguar/common/jagcd_bios.j64    Jaguar CD BIOS (CD only)
+  Assets/jaguar/common/*.jcd             CD images (see the README)
+  Assets/jaguar/mmnbass.Jaguar/memory track.j64   Memory Track (optional)
+CD saves: Saves/jaguar/mmnbass.Jaguar/ (JaguarCD.eeprom, MemoryTrack.flash),
+written when you Quit or power off.
 
 Hold Select for the number pad:
   Y=1 Up=2 X=3 / Left=4 Start=5 Right=6 / B=7 Down=8 A=9 / L=* L+R=0 R=#
 Tap Select for Option. X, L and R keys: Core Settings.
 
-Dock USB keyboard (player 1, with the gamepad):
+Dock USB keyboard (player 1, cartridge games):
   arrows = D-pad, Z X C = A B C, Enter = Pause, Tab = Option,
   0-9 (number row or numpad) = keypad, - or numpad * = *,
   = or numpad + = #. Up to six keys at once.

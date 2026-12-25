@@ -1,0 +1,37 @@
+# Jaguar CD bitstream: console file list. rtl/jaguar_pocket.qip with the CD top (c1d_jaguar_top.sv), Butch
+# compiled in (butch_seek.v), the CD disc delivery, CD EEPROM and Memory Track modules, and a CD-only copy of
+# upstream jaguar.v (jaguar_mt.v: two extra outputs for the Memory Track write hook).
+# No VERILOG_MACRO here (illegal in a .qip); defines live in projects/jaguar_cd.qsf.
+
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) c1d_jaguar_top.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) jcd_cdee_store.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) jcd_cdee_bridge.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) jcd_deliv.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) mt_flash_d.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) mt_sram_e.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) mt_cart_if.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) mt_bridge.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) jcd_req74.sv ]
+set_global_assignment -name SDC_FILE           [file join $::quartus(qip_path) jcd_deliv_cdc.sdc ]
+set_global_assignment -name SDC_FILE           [file join $::quartus(qip_path) mt_bridge_cdc.sdc ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) ../sram_cache.sv ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) ../blkcache.sv ]
+
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) ../upstream/mem/sdram_dual.sv ]
+set_global_assignment -name VHDL_FILE          [file join $::quartus(qip_path) ../upstream/mem/bram.vhd ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) jaguar_mt.v ]
+set_global_assignment -name QIP_FILE           [file join $::quartus(qip_path) ../upstream/jaguar_common/jaguar_common.qip ]
+set_global_assignment -name QIP_FILE           [file join $::quartus(qip_path) ../upstream/Tom/tom.qip ]
+set_global_assignment -name QIP_FILE           [file join $::quartus(qip_path) ../upstream/Jerry/jerry.qip ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/Butch/butch_i2s.v ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) butch_seek.v ]
+
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/nuked-68k/68k.v ]
+
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/jag_controller_mux.v ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/jag_team_tap.v ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/gamedrive.v ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/ps2_mouse.v ]
+set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) ../upstream/jag_lightgun.sv ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/eeprom_93c46_x16.v ]
+set_global_assignment -name VERILOG_FILE       [file join $::quartus(qip_path) ../upstream/tda1545a.v ]

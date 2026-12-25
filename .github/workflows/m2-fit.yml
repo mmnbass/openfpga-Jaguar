@@ -15,7 +15,7 @@ on:
         description: "Project revision to build"
         type: choice
         default: jaguar_pocket
-        options: [jaguar_pocket]
+        options: [jaguar_pocket, jaguar_cd]
       seed:
         description: "Fitter seed (placement lottery)"
         type: string
