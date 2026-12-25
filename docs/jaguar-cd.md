@@ -56,7 +56,8 @@ No such converter is included, and a `.cdi` that has lost data the disc's signat
 ## 3. Playing
 
 Choose the `.jcd` in the Pocket's core menu. The Jaguar CD start-up animation plays, the BIOS checks the disc, and the
-game starts. Controls are the same as for cartridge games (see the main README).
+game starts. The gamepad works as for cartridge games (see the main README); the number pad layer, Core Settings
+remaps and Dock keyboard have not yet been confirmed in CD games.
 
 **Switching games with "Load Game"** (in the core menu):
 
@@ -67,12 +68,13 @@ game starts. Controls are the same as for cartridge games (see the main README).
 | cartridge game | CD game | "Quit to switch": Quit the core, then choose the disc |
 | CD game | another disc | "Quit to switch": Quit the core, then choose the disc |
 
-Saves are written before every switch, including a refused one, and each goes to its own file. Starting a disc from
-a running game needs a fresh start of the CD hardware, which the Pocket does when you quit and choose the disc.
+In hardware testing, each switch (including a refused one) wrote the previous game's saves to their own files first,
+and no other save file changed. Starting a disc from a running game needs a fresh start of the CD hardware, which the
+Pocket does when you quit and choose the disc.
 
 ## 4. Saves
 
-Three kinds of save exist, and they never mix:
+Three kinds of save exist, each in its own file:
 
 | What | File | Used by |
 |---|---|---|
@@ -88,7 +90,8 @@ Three kinds of save exist, and they never mix:
 * The first CD launch creates `JaguarCD.eeprom` and `MemoryTrack.flash` (blank flash, like a new cartridge).
 * The Pocket writes these files when you **quit the core or switch the Pocket off**. Removing the SD card or a dead
   battery during play loses that session's changes.
-* CD games never create or change a cartridge `.sav`, and cartridge games never touch the CD files.
+* By design, CD games do not create or change a cartridge `.sav`, and cartridge games do not touch the CD files;
+  hardware testing (Battle Morph, Myst, Dragon's Lair, Tempest 2000, Rayman) found no exceptions.
 * The files are in the core's own folder (`mmnbass.Jaguar`), so you can back them up or copy them between cards.
 
 ## 5. Known limitations
@@ -120,8 +123,8 @@ These are the limits as of v0.3.0. Please report anything else you find.
 ## 6. Tested games
 
 On the v0.3.0 CD hardware design (the exact bitstream in the release): **Battle Morph, Myst and Dragon's Lair**,
-with the full Memory Track, CD EEPROM, power-cycle, disc-change and cartridge-switch checks described in the release
-notes.
+with persistence testing (Memory Track and CD EEPROM, across Quit and power-off) on Battle Morph and Myst, and
+switching between cartridge and CD games.
 
 On an earlier test build of the CD hardware (before Memory Track support was added), these titles started and
 played: Baldies, Battle Morph, Blue Lightning, BrainDead 13, Dragon's Lair,

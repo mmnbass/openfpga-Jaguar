@@ -8,7 +8,7 @@ on the Analogue Pocket, ported from [Jaguar_MiSTer](https://github.com/MiSTer-de
 **New in v0.3.0: Jaguar CD.** Choose a `.jcd` disc image and the core switches
 to the Jaguar CD hardware by itself; choose a `.j64` and it is the cartridge
 console you already know. Memory Track saves are supported with your own
-Memory Track ROM. See **[docs/jaguar-cd.md](docs/jaguar-cd.md)** for the files
+Memory Track ROM. See the **[Jaguar CD setup guide](docs/jaguar-cd.md)** for the files
 you need and how to make a `.jcd`.
 
 The Jaguar's custom chips, Tom and Jerry, are recreated in FPGA logic from
@@ -35,16 +35,15 @@ Atari's original chip netlists, rather than emulated in software.
 1. Copy the `Cores`, `Platforms` and `Assets` folders from the release zip
    to the root of your Pocket's SD card.
 2. **Supply the Jaguar boot ROM yourself.** It is copyrighted and not
-   included. Place it at
-
-       Assets/jaguar/common/jagboot.rom
+   included. Place it at `Assets/jaguar/common/jagboot.rom`.
 
    The core supports both the K and M BIOS revisions, as Jaguar_MiSTer does.
 3. Put your cartridge images in `Assets/jaguar/common/` or a subfolder.
    Use **`.j64`** images (full cartridge dumps including the 8 KB header).
 4. On the Pocket: openFPGA → Atari Jaguar → choose a game.
 5. For Jaguar CD, also add the CD BIOS and your `.jcd` disc images, and
-   optionally your Memory Track ROM: see [docs/jaguar-cd.md](docs/jaguar-cd.md).
+   optionally your Memory Track ROM: see the
+   [Jaguar CD setup guide](docs/jaguar-cd.md).
 
 **Upgrading from v0.2.0 or earlier:** copy the new release over the old one.
 Nothing moves: cartridge images, `jagboot.rom`, cartridge saves
@@ -58,10 +57,15 @@ cartridge. That is normal.
 before, and also takes you from a CD game back to a cartridge game. **To start
 a CD game from a cartridge game, or to change disc, Quit the core first** and
 choose the disc from the list; Load Game shows "Quit to switch" in those cases.
-Saves are written before every switch, and no game's save is touched by
-another.
+In hardware testing, each switch (including a refused one) wrote the previous
+game's save to that game's own file first, and no other save file changed.
 
 ## Controls
+
+The gamepad controls below apply to cartridge and CD games; CD games were
+played with the gamepad, including Option. The number pad layer, the Core
+Settings remaps and the Dock USB keyboard were tested with cartridge games
+only; they are not yet confirmed in CD games.
 
 | Pocket | Jaguar |
 |---|---|
@@ -85,6 +89,8 @@ Jaguar keypad, laid out like the real one:
 Tapping Select on its own (pressing nothing else) still sends Option.
 
 ### Dock USB keyboard
+
+Tested with cartridge games; not yet tested with CD games.
 
 Plug a USB keyboard into the Analogue Dock. It controls **player 1**,
 together with the player 1 gamepad: both work at the same time.
@@ -111,6 +117,8 @@ together with the player 1 gamepad: both work at the same time.
 
 ### Core Settings
 
+Tested with cartridge games; not yet confirmed in CD games.
+
 | Setting | Choices | Default |
 |---|---|---|
 | L Button | Keypad *, #, 0–9 | * |
@@ -126,8 +134,11 @@ Option button. Remapped buttons still work through the Select layer as well.
 
 ## Compatibility
 
-Tested on hardware (mostly on earlier releases; v0.2.0 was tested mainly with
-Atari Karts, Rayman and Tempest 2000):
+### Cartridge games
+
+Tested on hardware (mostly on earlier releases; v0.2.0, whose cartridge
+hardware v0.3.0 uses unchanged, was tested mainly with Atari Karts, Rayman and
+Tempest 2000):
 
 * Alien vs Predator
 * Atari Karts
@@ -143,6 +154,20 @@ Atari Karts, Rayman and Tempest 2000):
 * Wolfenstein 3D
 * Zool 2
 
+### Jaguar CD games
+
+On the v0.3.0 CD hardware (the exact bitstream in the release), with
+persistence testing (Memory Track and CD EEPROM) on Battle Morph and Myst:
+
+* Battle Morph
+* Dragon's Lair
+* Myst
+
+On earlier development builds of the CD hardware, short play tests (not full
+playthroughs) also started and played: Baldies, Blue Lightning, BrainDead 13,
+Highlander, Hover Strike, Iron Soldier 2, Myst (demo), Primal Rage, Space Ace,
+Vid Grid and World Tour Racing.
+
 More compatibility reports are very welcome!
 
 ## Known limitations
@@ -155,7 +180,7 @@ More compatibility reports are very welcome!
   Installation); the Memory Track manager screen could not be opened at start-up (saving
   and loading inside games works); tested on one Pocket; the CD hardware does not
   meet every FPGA timing check. Details in
-  [docs/jaguar-cd.md](docs/jaguar-cd.md#5-known-limitations).
+  the [Jaguar CD setup guide](docs/jaguar-cd.md#5-known-limitations).
 * **No save states, Memories or sleep.** Not yet supported.
 * **Memory bandwidth.** The Jaguar reads memory 64 bits at a time; the Pocket
   has a single 16-bit SDRAM, the setup MiSTer documents as the hardest case.
@@ -187,7 +212,10 @@ This core is free and open source, and always will be. If you enjoy it and would
   saves, audio).
 * **Spiritualized1997**: the Atari Jaguar platform artwork, from the
   Spiritualized1997 openFPGA Platform Pack.
-* Pocket port: **mmnbass (Michael Merida-Nicolich)**.
+* **mmnbass (Michael Merida-Nicolich)**: the Pocket port, including the
+  Pocket-specific memory and performance work (the self-tuning cache and
+  SDRAM handling), Jaguar CD integration, disc streaming from the SD card, and
+  Memory Track and CD EEPROM persistence.
 
 ## License
 
@@ -212,17 +240,21 @@ v0.2.0's, byte for byte (build below). The Jaguar CD bitstream (`cd.rbf_r`)
 is revision `jaguar_cd`, fitter **seed 1**, with its defines in
 `projects/jaguar_cd.qsf`:
 
-    gh workflow run m2-fit.yml -f revision=jaguar_cd -f seed=1
+```bash
+gh workflow run m2-fit.yml -f revision=jaguar_cd -f seed=1
+```
 
 Package both with `tools/package.sh jaguar_pocket.rbf jaguar_cd.rbf 0.3.0`.
-See [docs/jaguar-cd.md](docs/jaguar-cd.md#7-for-developers).
+See the [Jaguar CD setup guide](docs/jaguar-cd.md#7-for-developers).
 
 ### Building release v0.2.0
 
 Release v0.2.0 is built from this source with fitter **seed 1** and two macros on:
 
-    gh workflow run m2-fit.yml -f revision=jaguar_pocket -f seed=1 \
-        -f defines="POCKET_JERRY_WDATA_V3 POCKET_DRAMINIT"
+```bash
+gh workflow run m2-fit.yml -f revision=jaguar_pocket -f seed=1 \
+    -f defines="POCKET_JERRY_WDATA_V3 POCKET_DRAMINIT"
+```
 
 `defines` takes macro names only: the workflow appends
 `set_global_assignment -name SEED 1` and one
