@@ -57,7 +57,8 @@ No such converter is included, and a `.cdi` that has lost data the disc's signat
 
 Choose the `.jcd` in the Pocket's core menu. The Jaguar CD start-up animation plays, the BIOS checks the disc, and the
 game starts. Controls are the same as for cartridge games (see the main README). One disc per launch: to play
-another disc, quit the core and choose the other image.
+another disc or a cartridge game, quit the core and choose it from the list (there is no in-core "Load Game"
+option).
 
 ## 4. Saves
 

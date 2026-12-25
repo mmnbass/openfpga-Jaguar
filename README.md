@@ -53,6 +53,11 @@ before. The cartridge hardware is v0.2.0's, unchanged.
 The Jaguar logo screen pauses for several seconds while the BIOS checks the
 cartridge. That is normal.
 
+**To change game, Quit the core and choose another game from the list.**
+Since v0.3.0 the core menu no longer has an in-core "Load Game" option: the
+core switches between its cartridge and CD hardware only on a fresh start, and
+a fresh start is also the path on which saves were tested.
+
 ## Controls
 
 | Pocket | Jaguar |
