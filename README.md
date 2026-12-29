@@ -10,7 +10,7 @@ Atari's original chip netlists.
 
 ## What works
 
-* Cartridge games: all titles tested work
+* Cartridge games: all titles personally tested work
 * **New in v0.3.0: Jaguar CD.** Choose a `.jcd` disc image and the core switches
   to the Jaguar CD hardware by itself; choose a `.j64` and it's the cartridge
   core you already know. Memory Track saves are supported with your own
