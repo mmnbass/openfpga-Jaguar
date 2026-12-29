@@ -134,7 +134,9 @@ hardware v0.3.0 uses unchanged, was tested mainly with Atari Karts, Rayman and
 Tempest 2000):
 
 * Alien vs Predator
+* Attack of the Mutant Penguins
 * Atari Karts
+* Breakout 2000
 * Cannon Fodder
 * Cybermorph
 * Doom, and Doom II (unofficial 2011 port)
@@ -142,7 +144,7 @@ Tempest 2000):
 * Missile Command 3D
 * NBA Jam Tournament Edition
 * Raiden
-* Rayman (saves work)
+* Rayman
 * Tempest 2000
 * Wolfenstein 3D
 * Zool 2
