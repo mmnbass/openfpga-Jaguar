@@ -8,12 +8,6 @@ on the Analogue Pocket, ported from [Jaguar_MiSTer](https://github.com/MiSTer-de
 The Jaguar's custom chips, Tom and Jerry, are recreated in FPGA logic from
 Atari's original chip netlists.
 
-**New in v0.3.0: Jaguar CD.** Choose a `.jcd` disc image and the core switches
-to the Jaguar CD hardware by itself; choose a `.j64` and it's the cartridge
-core you already know. Memory Track saves are supported with your own
-Memory Track ROM. See the **[Jaguar CD setup guide](docs/jaguar-cd.md)** for the files
-you need and how to make a `.jcd`.
-
 ## What works
 
 * Cartridge games: all titles tested work
