@@ -16,13 +16,12 @@ you need and how to make a `.jcd`.
 
 ## What works
 
-* Cartridge games: tested titles boot and run (see Known limitations for
-  audio).
-* **Jaguar CD games** (v0.3.0): retail discs pass the real CD BIOS's own disc
-  authentication and play, streamed from the SD card, with CD audio and
-  full-motion video. Memory Track saves, shared by all CD games, and the CD
-  unit's EEPROM persist between sessions. One core: the cartridge or CD
-  hardware is chosen from the file type.
+* Cartridge games: all titles tested work
+* **New in v0.3.0: Jaguar CD.** Choose a `.jcd` disc image and the core switches
+  to the Jaguar CD hardware by itself; choose a `.j64` and it's the cartridge
+  core you already know. Memory Track saves are supported with your own
+  Memory Track ROM. See the **[Jaguar CD setup guide](docs/jaguar-cd.md)** for the files
+  you need and how to make a `.jcd`.
 * Saves: games that save to the cartridge EEPROM (Rayman's save slots, for
   example) persist between sessions.
 * Full controller support, including the 12-key number pad (see Controls).
